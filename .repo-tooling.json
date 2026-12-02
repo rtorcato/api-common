@@ -26,7 +26,11 @@
       "semanticRelease": false,
       "securityAutomation": true,
       "bundler": "none",
-      "changesets": true
+      "changesets": true,
+      "docs": {
+        "url": "https://docs.torcato.dev/api-common/",
+        "deploy": "cloudflare"
+      }
     },
     "writtenBy": "@rtorcato/repo-tooling@6.1.0",
     "writtenAt": "2026-10-14T03:23:49.397Z"
