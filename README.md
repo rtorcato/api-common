@@ -18,6 +18,40 @@ One ESM-only package, `@rtorcato/api-common`, of reusable building blocks for No
 
 The repo is a pnpm workspace: the package lives in `packages/api-common`, with the docs site and runnable examples under `apps/`. It replaces 37 separate `@rtorcato/api-*` packages. See [Migrating](#migrating-from-the-old-packages).
 
+## Install
+
+```sh
+pnpm add @rtorcato/api-common                              # error classes and other peer-free subpaths
+pnpm add @rtorcato/api-common express                      # Express adapters
+pnpm add @rtorcato/api-common hono                         # Hono adapters
+```
+
+Node.js 24 or newer. The package is ESM-only and has no root export, so always import from a subpath:
+
+```ts
+import { NotFoundError } from '@rtorcato/api-common/errors'
+import { errorHandler, notFoundHandler } from '@rtorcato/api-common/errors/express'
+```
+
+### Use with AI
+
+This repo ships a self-contained AI skill so coding agents use these packages correctly (base-vs-adapter split, framework peer-deps, the errors throw/handler contract).
+
+**Any agent with the [`skills`](https://www.npmjs.com/package/skills) CLI** — install it in one command, straight from GitHub (no clone, no package install):
+
+```sh
+npx skills add https://github.com/rtorcato/api-common --skill api-common
+```
+
+**Claude Code** — install the self-hosted skill:
+
+```sh
+/plugin marketplace add rtorcato/api-common
+/plugin install api-common@api-common
+```
+
+**Cursor / Copilot / Codex** — copy the rules from [`AGENTS.md`](./AGENTS.md) (the cross-tool convention many agents read). It's generated from [`skills/api-common/SKILL.md`](./skills/api-common/SKILL.md) — edit the SKILL, then `pnpm sync:agents` (CI's `check:agents` fails if they drift).
+
 ## Stack
 
 - **pnpm** workspaces
@@ -71,21 +105,6 @@ The repo is a pnpm workspace: the package lives in `packages/api-common`, with t
 | `@rtorcato/api-common/webhooks/hono` | `@rtorcato/api-webhooks-hono` | Hono webhook middleware for @rtorcato/api-webhooks — HMAC signature verification over the raw body. |
 <!-- PACKAGES:END -->
 
-### Install
-
-```sh
-pnpm add @rtorcato/api-common                              # error classes and other peer-free subpaths
-pnpm add @rtorcato/api-common express                      # Express adapters
-pnpm add @rtorcato/api-common hono                         # Hono adapters
-```
-
-Node.js 24 or newer. The package is ESM-only and has no root export, so always import from a subpath:
-
-```ts
-import { NotFoundError } from '@rtorcato/api-common/errors'
-import { errorHandler, notFoundHandler } from '@rtorcato/api-common/errors/express'
-```
-
 ### Optional peers
 
 Third-party libraries are optional peer dependencies. A subpath needs only the peers in this table, and `errors`, `graceful-shutdown`, `health`, `http`, `rate-limit` and the other peer-free subpaths need none. The [docs site](https://docs.torcato.dev/api-common/docs/guides/optional-peers) lists every subpath with its peers and version ranges.
@@ -123,25 +142,6 @@ The 37 `@rtorcato/api-*` packages are deprecated and get no further releases. Re
 The full guide, with the old-to-new table, is on the [migration page](https://docs.torcato.dev/api-common/docs/guides/migration).
 
 Usage examples for each subpath are on the [docs site](https://docs.torcato.dev/api-common/).
-
-### Use with AI
-
-This repo ships a self-contained AI skill so coding agents use these packages correctly (base-vs-adapter split, framework peer-deps, the errors throw/handler contract).
-
-**Any agent with the [`skills`](https://www.npmjs.com/package/skills) CLI** — install it in one command, straight from GitHub (no clone, no package install):
-
-```sh
-npx skills add https://github.com/rtorcato/api-common --skill api-common
-```
-
-**Claude Code** — install the self-hosted skill:
-
-```sh
-/plugin marketplace add rtorcato/api-common
-/plugin install api-common@api-common
-```
-
-**Cursor / Copilot / Codex** — copy the rules from [`AGENTS.md`](./AGENTS.md) (the cross-tool convention many agents read). It's generated from [`skills/api-common/SKILL.md`](./skills/api-common/SKILL.md) — edit the SKILL, then `pnpm sync:agents` (CI's `check:agents` fails if they drift).
 
 ### Releases
 

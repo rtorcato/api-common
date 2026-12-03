@@ -10,5 +10,17 @@
   "homepage": "https://docs.torcato.dev/api-common/",
   "repository": "https://github.com/rtorcato/api-common",
   "license": "MIT",
-  "keywords": ["api", "express", "hono", "nodejs", "typescript", "errors", "jwt"]
+  "keywords": [
+    "api",
+    "express",
+    "hono",
+    "nodejs",
+    "typescript",
+    "errors",
+    "jwt",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "agent-skills"
+  ]
 }
