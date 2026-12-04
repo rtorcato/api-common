@@ -321,7 +321,11 @@
     "validation",
     "openapi",
     "rate-limit",
-    "logger"
+    "logger",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "agent-skills"
   ],
   "repository": {
     "type": "git",
