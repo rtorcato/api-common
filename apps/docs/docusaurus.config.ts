@@ -1,8 +1,15 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type * as Preset from '@docusaurus/preset-classic'
 import type { Config } from '@docusaurus/types'
-import { footerCopyright, GITHUB_PROFILE, projectFamilyItems } from '@rtorcato/shared-docs'
+import {
+	footerAbout,
+	footerCopyright,
+	GITHUB_PROFILE,
+	projectFamilyItems,
+	versionChip,
+} from '@rtorcato/shared-docs'
+import { fetchMonthlyDownloads } from '@rtorcato/shared-docs/npm'
 import { themes as prismThemes } from 'prism-react-renderer'
 import { packageDescriptions, packageSubpaths, publishablePackages } from './publishablePackages'
 
@@ -36,6 +43,15 @@ const typedocTsconfig = (pkg: string) => {
 	return path
 }
 
+// The published package's version, for the navbar chip and the intro's meta pills.
+const { version: PACKAGE_VERSION } = JSON.parse(
+	readFileSync(new URL('../../packages/api-common/package.json', import.meta.url), 'utf8')
+) as { version: string }
+
+// The html-valued helpers (version chip, footer about) bypass Docusaurus's link
+// rewriting, so they need the base URL spelled out.
+const BASE_URL = '/api-common/'
+
 const typedocPlugins = PACKAGES.map((pkg) => [
 	'docusaurus-plugin-typedoc',
 	{
@@ -67,17 +83,23 @@ const typedocPlugins = PACKAGES.map((pkg) => [
 	},
 ])
 
-const config: Config = {
+const config = async (): Promise<Config> => ({
 	title: 'api-common',
 	tagline:
 		'Reusable, framework-agnostic building blocks for Node.js APIs — HTTP error classes plus Express and Hono middleware.',
 	favicon: 'img/favicon.svg',
 
 	url: 'https://docs.torcato.dev',
-	baseUrl: '/api-common/',
+	baseUrl: BASE_URL,
 
 	organizationName: 'rtorcato',
 	projectName: 'api-common',
+
+	// Build-time npm figure for the intro's downloads pill; null (pill hidden) on any failure.
+	customFields: {
+		version: PACKAGE_VERSION,
+		downloads: await fetchMonthlyDownloads('@rtorcato/api-common'),
+	},
 
 	onBrokenLinks: 'warn',
 
@@ -124,6 +146,7 @@ const config: Config = {
 			{
 				docs: {
 					sidebarPath: './sidebars.ts',
+					showLastUpdateTime: true,
 					// Marketing landing (src/pages/index.tsx) owns '/'; docs live at '/docs'.
 					routeBasePath: '/docs',
 					editUrl: 'https://github.com/rtorcato/api-common/edit/main/apps/docs/',
@@ -174,12 +197,16 @@ const config: Config = {
 			items: [
 				{ to: '/docs', position: 'left', label: 'Docs' },
 				{ to: '/docs/api', position: 'left', label: 'API' },
-				{ to: '/docs/examples', position: 'left', label: 'Examples' },
 				{
 					type: 'dropdown',
 					label: 'Projects',
 					position: 'left',
 					items: [{ label: 'All on GitHub →', href: GITHUB_PROFILE }, ...PROJECT_FAMILY],
+				},
+				{
+					type: 'html',
+					position: 'right',
+					value: versionChip(PACKAGE_VERSION, `${BASE_URL}docs/changelog`),
 				},
 				{
 					href: 'https://github.com/rtorcato/api-common',
@@ -197,6 +224,19 @@ const config: Config = {
 			style: 'dark',
 			links: [
 				{
+					className: 'jt-footer-about',
+					items: [
+						{
+							html: footerAbout({
+								name: 'api-common',
+								description:
+									'Reusable, framework-agnostic building blocks for Node.js APIs — HTTP error classes plus Express and Hono middleware.',
+								logo: `${BASE_URL}img/logo-dark.svg`,
+							}),
+						},
+					],
+				},
+				{
 					title: 'Documentation',
 					items: [
 						{ label: 'Installation', to: '/docs/guides/installation' },
@@ -210,23 +250,19 @@ const config: Config = {
 					title: 'Resources',
 					items: [
 						{ label: 'GitHub', href: 'https://github.com/rtorcato/api-common' },
+						{ label: 'npm', href: 'https://www.npmjs.com/package/@rtorcato/api-common' },
 						{ label: 'Changelog', to: '/docs/changelog' },
-					],
-				},
-				{
-					title: 'Projects',
-					items: PROJECT_FAMILY,
-				},
-				{
-					title: 'Community',
-					items: [
-						{ label: '@rtorcato', href: GITHUB_PROFILE },
 						{ label: 'Issues', href: 'https://github.com/rtorcato/api-common/issues' },
 						{
 							label: 'License (MIT)',
 							href: 'https://github.com/rtorcato/api-common/blob/main/LICENSE',
 						},
 					],
+				},
+				{
+					title: 'Projects',
+					className: 'jt-footer-projects',
+					items: PROJECT_FAMILY,
 				},
 			],
 			copyright: footerCopyright(),
@@ -238,6 +274,6 @@ const config: Config = {
 			additionalLanguages: ['bash', 'json', 'typescript'],
 		},
 	} satisfies Preset.ThemeConfig,
-}
+})
 
 export default config

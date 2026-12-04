@@ -1,0 +1,87 @@
+---
+title: api-common
+description: One package of framework-agnostic building blocks for Node.js APIs, with errors, auth, rate limiting, validation, config, logging and OpenAPI docs as subpath exports, plus Express and Hono adapters.
+sidebar_position: 0
+---
+
+import SitePills from '@site/src/components/SitePills'
+import FeatureGrid, { FeatureCard } from '@rtorcato/shared-docs/components/FeatureGrid'
+import NextSteps from '@rtorcato/shared-docs/components/NextSteps'
+
+# api-common
+
+One ESM-only package of building blocks for Node.js APIs. Each feature is a subpath export, framework-agnostic where possible, with thin Express and Hono adapters. Third-party libraries are optional peer dependencies, so you install only what the subpaths you import need and control the versions.
+
+<SitePills />
+
+```bash
+pnpm add @rtorcato/api-common
+```
+
+<FeatureGrid>
+  <FeatureCard icon="shield-alert" title="errors">
+    Framework-agnostic `HttpError` base class plus `BadRequestError`, `UnauthorizedError`, `ForbiddenError`, `NotFoundError`, `ConflictError` and `InternalServerError`, each carrying a `status` and machine-readable `code`. The [`errors/express` and `errors/hono`](./guides/api-errors.md) adapters turn thrown errors into a consistent JSON response.
+  </FeatureCard>
+  <FeatureCard icon="key-round" title="auth">
+    [JWT sign/verify/extract](./guides/api-auth.md), with Express and Hono adapters for auth and optional-auth middleware.
+  </FeatureCard>
+  <FeatureCard icon="gauge" title="rate-limit">
+    [Sliding-window rate limiter](./guides/api-rate-limit.md) with Express and Hono middleware and a Redis store.
+  </FeatureCard>
+  <FeatureCard icon="check-check" title="validation">
+    [zod request validation](./guides/api-validation.md) that throws a `BadRequestError` on failure.
+  </FeatureCard>
+  <FeatureCard icon="braces" title="response">
+    [`ok()` success envelope](./guides/api-response.md), the counterpart to the error shape.
+  </FeatureCard>
+  <FeatureCard icon="settings" title="config">
+    [Load and validate env vars](./guides/api-config.md) with dotenv + zod at startup.
+  </FeatureCard>
+  <FeatureCard icon="scroll-text" title="logger">
+    [pino logger factory](./guides/api-logger.md), pretty in dev and JSON in production.
+  </FeatureCard>
+  <FeatureCard icon="book-open" title="openapi">
+    [Scalar docs HTML generators](./guides/api-openapi.md), with Express and Hono adapters to serve them.
+  </FeatureCard>
+  <FeatureCard icon="globe" title="cors/express, express-utils">
+    [CORS middleware](./guides/api-cors-express.md) and [small Express helpers](./guides/api-express-utils.md) (client IP, route listing).
+  </FeatureCard>
+</FeatureGrid>
+
+There are more subpaths for health checks, timeouts, webhooks, uploads, an HTTP client, graceful shutdown, AMQP, MCP and testing. The [API Reference](./api) lists them all.
+
+The error adapters emit the **same** response body, so switching frameworks (or running
+both) keeps your error contract identical:
+
+```json
+{ "error": "NotFoundError", "code": "not_found", "message": "User not found" }
+```
+
+The framework (`express` / `hono`) is an **optional peer dependency** of each adapter, so you
+control the version. See [Optional peers](./guides/optional-peers.md), or
+[Migrating](./guides/migration.md) if you used the old `@rtorcato/api-*` packages.
+
+## Quick example
+
+```ts title="app.ts"
+import { NotFoundError } from '@rtorcato/api-common/errors'
+import { errorHandler, notFoundHandler } from '@rtorcato/api-common/errors/express'
+
+app.get('/users/:id', (req, res) => {
+	const user = db.find(req.params.id)
+	if (!user) throw new NotFoundError('User not found')
+	res.json(user)
+})
+
+app.use(notFoundHandler) // 404 for unmatched routes
+app.use(errorHandler()) // maps thrown HttpErrors to JSON
+```
+
+<NextSteps
+  items={[
+    { to: '/docs/guides/installation', title: 'Install it', description: 'Add the package and pick your subpaths.', icon: 'terminal' },
+    { to: '/docs/guides/express', title: 'Express guide', description: 'Wire the error handler and middleware into Express.', icon: 'book' },
+    { to: '/docs/guides/hono', title: 'Hono guide', description: 'The same contract on Hono.', icon: 'book' },
+    { to: '/docs/api', title: 'API reference', description: 'Every subpath, generated from the source.', icon: 'code' },
+  ]}
+/>
