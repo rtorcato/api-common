@@ -7,7 +7,7 @@
  */
 
 /* ---------- Fonts ---------- */
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap");
+@import "./fonts.css";
 
 /* Shared layout tokens and component styling (shared-docs). The site keeps only its own accent and surfaces below. */
 @import "./_jt-tokens.css";
