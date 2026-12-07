@@ -126,18 +126,6 @@ const config = async (): Promise<Config> => ({
 				href: '/api-common/img/favicon-512.png',
 			},
 		},
-		{
-			tagName: 'link',
-			attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-		},
-		{
-			tagName: 'link',
-			attributes: {
-				rel: 'preconnect',
-				href: 'https://fonts.gstatic.com',
-				crossorigin: 'anonymous',
-			},
-		},
 	],
 
 	presets: [
