@@ -58,3 +58,22 @@ updates:
     commit-message:
       prefix: ci
       include: scope
+
+  # Example apps ship Dockerfiles and compose files; keep their base images pinned fresh.
+  - package-ecosystem: docker
+    directories:
+      - /apps/*
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: docker-compose
+    directories:
+      - /apps/*
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
