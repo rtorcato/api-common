@@ -33,6 +33,7 @@ Third-party libraries such as `express`, `hono`, `zod` and `jsonwebtoken` are op
 | `@rtorcato/api-common/graceful-shutdown` | `@rtorcato/api-graceful-shutdown` | Framework-agnostic graceful shutdown for Node API servers — SIGTERM/SIGINT drain with ordered cleanup hooks and a hard timeout. |
 | `@rtorcato/api-common/health` | `@rtorcato/api-health` | Framework-agnostic liveness/readiness health-check registry for Node API projects. |
 | `@rtorcato/api-common/health/express` | `@rtorcato/api-health-express` | Express liveness/readiness probe handlers for @rtorcato/api-health. |
+| `@rtorcato/api-common/health/fetch` | new | Fetch API (Request/Response) liveness/readiness probe handlers for Cloudflare Workers, Bun, Next.js and TanStack Start. |
 | `@rtorcato/api-common/health/hono` | `@rtorcato/api-health-hono` | Hono liveness/readiness probe handlers for @rtorcato/api-health. |
 | `@rtorcato/api-common/http` | `@rtorcato/api-http` | Typed HTTP client over native fetch — base URL, default headers, timeout, and errors normalized to @rtorcato/api-errors. |
 | `@rtorcato/api-common/logger` | `@rtorcato/api-logger` | Framework-agnostic pino logger factory for Node API projects. |

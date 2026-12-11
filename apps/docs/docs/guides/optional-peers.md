@@ -37,6 +37,7 @@ A subpath marked `none` works with no extra installs.
 | `graceful-shutdown` | none |
 | `health` | none |
 | `health/express` | `express` |
+| `health/fetch` | none |
 | `health/hono` | `hono` |
 | `http` | none |
 | `logger` | `pino`, `zod` |

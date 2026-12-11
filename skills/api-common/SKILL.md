@@ -75,6 +75,7 @@ Framework-agnostic (use directly):
 | `amqp` | Typed amqplib publisher/consumer for RabbitMQ |
 | `mcp` | Result helpers for `@modelcontextprotocol/sdk` servers |
 | `rate-limit/redis` | Redis store for the rate limiter |
+| `health/fetch` | Liveness/readiness handlers for Fetch API runtimes (`Request` in, `Response` out): Workers, Bun, Next.js, TanStack Start. No peers |
 
 Express-only (Hono ships an equivalent built-in, so no Hono adapter):
 
