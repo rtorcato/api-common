@@ -11,9 +11,12 @@ description: Framework-agnostic liveness/readiness health-check registry with Ex
 # Core (agnostic)
 pnpm add @rtorcato/api-common
 
-# Framework adapters (pick one or both)
+# Framework adapters (pick the one you need)
 pnpm add @rtorcato/api-common express
 pnpm add @rtorcato/api-common hono
+
+# Fetch API runtimes (Workers, Bun, Next.js, TanStack Start): no peers
+pnpm add @rtorcato/api-common
 ```
 
 ## Liveness vs readiness
@@ -66,6 +69,21 @@ health.register('db', async () => { await db.query('SELECT 1') })
 
 app.get('/healthz', livenessHandler())
 app.get('/readyz', readinessHandler(health))
+```
+
+## Fetch API adapter
+
+For runtimes built on the web `Request`/`Response` API (Cloudflare Workers, Bun, Next.js route handlers, TanStack Start, srvx). It has no peer dependencies. See the [api-health-fetch guide](./api-health-fetch.md).
+
+```ts
+import { createHealthRegistry } from '@rtorcato/api-common/health'
+import { livenessHandler, readinessHandler } from '@rtorcato/api-common/health/fetch'
+
+const health = createHealthRegistry()
+health.register('db', async () => { await db.query('SELECT 1') })
+
+const liveness = livenessHandler()          // (req: Request) => Response
+const readiness = readinessHandler(health)  // (req: Request) => Promise<Response>
 ```
 
 ## Notes

@@ -32,7 +32,9 @@ const GUIDE_ALIAS = {
 const shortName = (name) => name.replace('@rtorcato/', '')
 
 const pkgs = JSON.parse(readFileSync(subpathsFile, 'utf8'))
-	.map((s) => ({ name: s.formerly, subpath: s.subpath }))
+	// A subpath added after the 37 packages merged has no `formerly`; its guide is
+	// named after the subpath: `health/fetch` -> guides/api-health-fetch.md.
+	.map((s) => ({ name: s.formerly ?? `api-${s.subpath.replace(/\//g, '-')}`, subpath: s.subpath }))
 	.sort((a, b) => a.name.localeCompare(b.name))
 
 const sidebars = readFileSync(resolve(docsDir, 'sidebars.ts'), 'utf8')

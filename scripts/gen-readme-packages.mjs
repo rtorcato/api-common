@@ -22,7 +22,8 @@ const pkg = JSON.parse(readFileSync(resolve(pkgDir, 'package.json'), 'utf8'))
 const subpaths = JSON.parse(readFileSync(resolve(pkgDir, 'subpaths.json'), 'utf8'))
 
 const rows = subpaths.map(
-	(s) => `| \`${pkg.name}/${s.subpath}\` | \`${s.formerly}\` | ${s.description ?? ''} |`
+	(s) =>
+		`| \`${pkg.name}/${s.subpath}\` | ${s.formerly ? `\`${s.formerly}\`` : 'new'} | ${s.description ?? ''} |`
 )
 
 const table = [

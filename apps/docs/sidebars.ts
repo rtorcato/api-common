@@ -70,6 +70,7 @@ const sidebars: SidebarsConfig = {
 						'guides/api-timeout-express',
 						'guides/api-timeout-hono',
 						'guides/api-health-express',
+						'guides/api-health-fetch',
 						'guides/api-health-hono',
 						'guides/api-webhooks-express',
 						'guides/api-webhooks-hono',

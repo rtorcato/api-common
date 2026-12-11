@@ -9,7 +9,7 @@ import { resolve } from 'node:path'
 // ever runs via `pnpm --filter @rtorcato/api-common-docs`.
 interface SubpathEntry {
 	subpath: string
-	formerly: string
+	formerly?: string
 	description: string
 }
 

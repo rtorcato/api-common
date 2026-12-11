@@ -59,6 +59,10 @@
       "types": "./dist/health/express/index.d.ts",
       "import": "./dist/health/express/index.js"
     },
+    "./health/fetch": {
+      "types": "./dist/health/fetch/index.d.ts",
+      "import": "./dist/health/fetch/index.js"
+    },
     "./health/hono": {
       "types": "./dist/health/hono/index.d.ts",
       "import": "./dist/health/hono/index.js"
