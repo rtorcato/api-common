@@ -1,3 +1,2 @@
-# Default owner for everything in the repo.
 # See https://docs.github.com/articles/about-code-owners
-* @rtorcato
+# No code owners: agent PRs are reviewed by the ai-loop reviewers; rtorcato is not auto-requested.
