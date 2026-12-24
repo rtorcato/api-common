@@ -4,6 +4,7 @@ RUN corepack enable
 WORKDIR /app
 
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+COPY patches/ ./patches/
 COPY packages/ ./packages/
 COPY apps/example-express/ ./apps/example-express/
 

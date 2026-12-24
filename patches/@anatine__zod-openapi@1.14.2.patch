@@ -1,0 +1,14 @@
+diff --git a/src/lib/zod-openapi.js b/src/lib/zod-openapi.js
+index cc71afb..3846c93 100644
+--- a/src/lib/zod-openapi.js
++++ b/src/lib/zod-openapi.js
+@@ -1,7 +1,8 @@
+ "use strict";
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.generateSchema = exports.extendApi = void 0;
+-const ts_deepmerge_1 = require("ts-deepmerge");
++// ts-deepmerge 8 exports `merge` by name and has no default export.
++const ts_deepmerge_1 = { default: require("ts-deepmerge").merge };
+ const zod_1 = require("zod");
+ function extendApi(schema, SchemaObject = {}) {
+     schema.metaOpenApi = Object.assign(schema.metaOpenApi || {}, SchemaObject);

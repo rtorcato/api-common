@@ -10,3 +10,25 @@ overrides:
   "websocket-driver": "^0.8.3"
   "tinypool": "^2.1.2"
   "serialize-javascript": "^7.0.3"
+  # No release inside the parent's range is patched (#359): docs and example
+  # apps only. sockjs asks for uuid 8, swagger-jsdoc pins glob 11,
+  # @anatine/zod-openapi asks for ts-deepmerge 6, typedoc for minimatch 10, and
+  # cheerio and css-select for older css-what, parse5 and domutils majors.
+  "css-what@<8.1.0": "^8.1.0"
+  "glob@>=9.0.0 <14.0.6": "^14.0.6"
+  "minimatch@>=7.0.0 <11.0.8": "^11.0.8"
+  "parse5@>=7.0.0 <8.1.1": "^8.1.1"
+  "ts-deepmerge@<8.0.0": "^8.0.0"
+  "uuid@<11.1.1": "^11.1.1"
+  # domutils 4 stopped re-exporting domhandler's helpers, which cheerio-select
+  # and css-select still call; the patch puts them back. Pinned so the patch and
+  # the package move together.
+  "domutils": "4.1.2"
+
+patchedDependencies:
+  # ts-deepmerge 8 dropped the default export this still calls (#359).
+  "@anatine/zod-openapi@1.14.2": patches/@anatine__zod-openapi@1.14.2.patch
+  domutils@4.1.2: patches/domutils@4.1.2.patch
+  # minimatch 11 made `matchOne` private, which typedoc still calls; the patch
+  # uses the public partial match instead. Drop it once typedoc takes minimatch 11.
+  "typedoc@^0.28.20": patches/typedoc@0.28.20.patch
