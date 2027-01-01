@@ -201,8 +201,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       helmet:
-        specifier: ^8.3.0
-        version: 8.3.0
+        specifier: ^9.0.0
+        version: 9.0.0
       jsonwebtoken:
         specifier: ^9.0.2
         version: 9.0.3
@@ -251,16 +251,16 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.6
-        version: 2.1.11(hono@4.13.28)
+        version: 2.1.11(hono@5.0.5)
       '@hono/zod-openapi':
         specifier: ^1.6.3
-        version: 1.6.3(hono@4.13.28)(zod@4.6.7)
+        version: 1.6.3(hono@5.0.5)(zod@4.6.7)
       '@rtorcato/api-common':
         specifier: workspace:*
         version: link:../../packages/api-common
       '@scalar/hono-api-reference':
         specifier: ^0.12.14
-        version: 0.12.14(hono@4.13.28)
+        version: 0.12.14(hono@5.0.5)
       dotenv:
         specifier: ^18.0.9
         version: 18.0.9
@@ -268,8 +268,8 @@ importers:
         specifier: ^13.0.0
         version: 13.0.0
       hono:
-        specifier: ^4.13.16
-        version: 4.13.28
+        specifier: ^5.0.5
+        version: 5.0.5
       jsonwebtoken:
         specifier: ^9.0.2
         version: 9.0.3
@@ -378,13 +378,13 @@ importers:
         version: 3.1157.0
       '@hono/zod-openapi':
         specifier: ^1.6.3
-        version: 1.6.3(hono@4.13.28)(zod@4.6.7)
+        version: 1.6.3(hono@5.0.5)(zod@4.6.7)
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
         version: 1.32.2(zod@4.6.7)
       '@scalar/hono-api-reference':
         specifier: ^0.12.14
-        version: 0.12.14(hono@4.13.28)
+        version: 0.12.14(hono@5.0.5)
       '@ts-rest/core':
         specifier: 3.53.0-rc.1
         version: 3.53.0-rc.1(@types/node@26.6.5)
@@ -431,11 +431,11 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       helmet:
-        specifier: ^8.3.0
-        version: 8.3.0
+        specifier: ^9.0.0
+        version: 9.0.0
       hono:
-        specifier: ^4.13.16
-        version: 4.13.28
+        specifier: ^5.0.5
+        version: 5.0.5
       ioredis:
         specifier: ^6.0.0
         version: 6.0.0
@@ -5135,9 +5135,9 @@ packages:
     resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
     hasBin: true
 
-  helmet@8.3.0:
-    resolution: {integrity: sha512-Qgpiaws3Sm30Av8Eah6sjMCZZwjlBu+E68rhpCWBshY1lb09HtLwj5GviX0OyQIn+ulUS0iX0AxN5n3tLZzz1w==}
-    engines: {node: '>=18.0.0'}
+  helmet@9.0.0:
+    resolution: {integrity: sha512-qUB7OsI+3U0xCSYLJZE10TwIwG+I87WtJYUhSc/A/uEiWMYW8y425Ey8OODnZXm+P8WCr8qdtWEMHnH2D/bgfg==}
+    engines: {node: '>=22.0.0'}
 
   help-me@5.0.0:
     resolution: {integrity: sha512-7xgomUX6ADmcYzFik0HzAxh/73YlKR9bmFzf51CZwR+b6YtzU2m0u49hQCqV6SvlqIqsaxovfwdvbnsw3b/zpg==}
@@ -5154,6 +5154,10 @@ packages:
   hono@4.13.28:
     resolution: {integrity: sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==}
     engines: {node: '>=16.9.0'}
+
+  hono@5.0.5:
+    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
+    engines: {node: '>=22.12.0'}
 
   hosted-git-info@4.1.0:
     resolution: {integrity: sha512-kyCuEOWjJqZuDbRHzL8V93NzQhwIB71oFWSyzVo+KPZI+pnQPPxucdkrOZvkLRnrf5URsQM+IJ09Dw29cRALIA==}
@@ -11351,17 +11355,21 @@ snapshots:
     dependencies:
       hono: 4.13.28
 
-  '@hono/zod-openapi@1.6.3(hono@4.13.28)(zod@4.6.7)':
+  '@hono/node-server@2.1.11(hono@5.0.5)':
+    dependencies:
+      hono: 5.0.5
+
+  '@hono/zod-openapi@1.6.3(hono@5.0.5)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.1.0(zod@4.6.7)
-      '@hono/zod-validator': 0.9.1(hono@4.13.28)(zod@4.6.7)
-      hono: 4.13.28
+      '@hono/zod-validator': 0.9.1(hono@5.0.5)(zod@4.6.7)
+      hono: 5.0.5
       openapi3-ts: 4.6.1
       zod: 4.6.7
 
-  '@hono/zod-validator@0.9.1(hono@4.13.28)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@5.0.5)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.28
+      hono: 5.0.5
       zod: 4.6.7
 
   '@inquirer/ansi@2.0.9': {}
@@ -12107,10 +12115,10 @@ snapshots:
 
   '@scalar/helpers@0.16.4': {}
 
-  '@scalar/hono-api-reference@0.12.14(hono@4.13.28)':
+  '@scalar/hono-api-reference@0.12.14(hono@5.0.5)':
     dependencies:
       '@scalar/client-side-rendering': 0.4.13
-      hono: 4.13.28
+      hono: 5.0.5
 
   '@scalar/schemas@0.15.0':
     dependencies:
@@ -14401,7 +14409,7 @@ snapshots:
 
   he@1.2.0: {}
 
-  helmet@8.3.0: {}
+  helmet@9.0.0: {}
 
   help-me@5.0.0: {}
 
@@ -14421,6 +14429,8 @@ snapshots:
       react-is: 16.13.1
 
   hono@4.13.28: {}
+
+  hono@5.0.5: {}
 
   hosted-git-info@4.1.0:
     dependencies:
