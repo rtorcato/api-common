@@ -24,6 +24,10 @@ overrides:
   # and css-select still call; the patch puts them back. Pinned so the patch and
   # the package move together.
   "domutils": "4.1.2"
+  # 8.2.0 formats CHANGELOG.md through `pnpm exec @biomejs/biome`, which names no
+  # binary, so `changeset version` fails in the Release run. Drop once fixed
+  # upstream, or once .changeset/config.json sets "format": false.
+  "@changesets/apply-release-plan": "8.1.1"
 
 patchedDependencies:
   # ts-deepmerge 8 dropped the default export this still calls (#359).
