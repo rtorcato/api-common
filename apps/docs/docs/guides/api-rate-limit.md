@@ -58,6 +58,18 @@ app.use(rateLimitMiddleware({
 }))
 ```
 
+## What requests are counted by
+
+Both adapters count by the connection's address and ignore forwarding headers such
+as `X-Forwarded-For`, which any client can send. IPv6 clients are counted by their
+`/64` prefix (`ipv6Subnet` changes it). Behind a reverse proxy, that
+address is the proxy's, so configure the key:
+
+- **Express:** set `app.set('trust proxy', …)`, or pass `keyGenerator`. See the
+  [Express guide](./api-rate-limit-express.md#what-requests-are-counted-by).
+- **Hono:** pass `keyGenerator`. It is also needed outside `@hono/node-server`. See
+  the [Hono guide](./api-rate-limit-hono.md#what-requests-are-counted-by).
+
 ## Per-route limits
 
 Apply middleware to specific routes instead of globally:
@@ -87,7 +99,17 @@ if (!result.allowed) {
 // result.remaining — requests left in the current window
 ```
 
-The key is any string — typically an IP address, user ID, or API key.
+The key is any string — typically an IP address, user ID, or API key. For an IP
+address, use `ipKey`, so one IPv6 client can't get a fresh limit by moving to
+another of its addresses:
+
+```ts
+import { ipKey } from '@rtorcato/api-common/rate-limit'
+
+ipKey('203.0.113.7')            // '203.0.113.7'
+ipKey('2001:db8:1:2:3:4:5:6')   // '2001:db8:1:2:0:0:0:0/64'
+ipKey('2001:db8:1:2ff::1', 56)  // '2001:db8:1:200:0:0:0:0/56'
+```
 
 ## Sliding window
 

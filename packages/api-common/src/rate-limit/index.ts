@@ -1,3 +1,5 @@
+export { ipKey } from './ip.js'
+
 export interface RateLimiterOptions {
 	/** Max requests allowed per key within the window. */
 	requests: number
