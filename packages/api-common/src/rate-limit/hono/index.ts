@@ -1,5 +1,6 @@
 import { TooManyRequestsError, toErrorResponse } from '../../errors/index.js'
 import { createRateLimiter, type RateLimiterOptions } from '../index.js'
+import { assertIPv6Subnet, ipKey } from '../ip.js'
 import type { Context, MiddlewareHandler } from 'hono'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 
@@ -11,6 +12,13 @@ export interface HonoRateLimiterOptions extends RateLimiterOptions {
 	 * value.
 	 */
 	keyGenerator?: (c: Context) => string | Promise<string>
+	/**
+	 * How many leading bits of an IPv6 address the default key keeps, 1 to 128.
+	 * One client usually holds a whole `/64`, so that is the default. `false`
+	 * counts every address on its own. IPv4 is not affected, and neither is a
+	 * `keyGenerator` of your own; use `ipKey` there.
+	 */
+	ipv6Subnet?: number | false
 }
 
 interface NodeBindings {
@@ -28,7 +36,8 @@ function clientAddress(c: Context): string {
 /**
  * Hono middleware that applies a sliding-window rate limit.
  *
- * Keys on the connection's address, never on request headers. Behind a reverse
+ * Keys on the connection's address (IPv6 cut to its `ipv6Subnet` prefix), never
+ * on request headers. Behind a reverse
  * proxy that is the proxy's address, and on runtimes other than
  * `@hono/node-server` there is none, so every client shares the `'unknown'` key.
  * Pass `keyGenerator` in both cases.
@@ -37,9 +46,11 @@ function clientAddress(c: Context): string {
  * `@rtorcato/api-common/errors`, so clients parse it like any other error.
  */
 export function rateLimitMiddleware({
-	keyGenerator = clientAddress,
+	ipv6Subnet = 64,
+	keyGenerator = (c) => ipKey(clientAddress(c), ipv6Subnet),
 	...options
 }: HonoRateLimiterOptions): MiddlewareHandler {
+	assertIPv6Subnet(ipv6Subnet)
 	const limiter = createRateLimiter(options)
 	return async (c, next) => {
 		const result = await limiter.check(await keyGenerator(c))

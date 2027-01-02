@@ -68,4 +68,30 @@ describe('rateLimitMiddleware', () => {
 		const res = await request(app).get('/')
 		expect(res.status).toBe(500)
 	})
+
+	it('counts an IPv6 client by its /64, unless ipv6Subnet says otherwise', async () => {
+		const statuses = async (ipv6Subnet?: number | false) => {
+			const app = express()
+			app.set('trust proxy', 1)
+			app.use(
+				rateLimitMiddleware({ requests: 1, windowMs: 60_000, store: memoryStore(), ipv6Subnet })
+			)
+			app.get('/', (_req, res) => res.json({ ok: true }))
+			const get = (ip: string) => request(app).get('/').set('X-Forwarded-For', ip)
+			const out: number[] = []
+			for (const ip of ['2001:db8:1:2::1', '2001:db8:1:2::2', '2001:db8:1:3::1']) {
+				out.push((await get(ip)).status)
+			}
+			return out
+		}
+		expect(await statuses()).toEqual([200, 429, 200])
+		expect(await statuses(48)).toEqual([200, 429, 429])
+		expect(await statuses(false)).toEqual([200, 200, 200])
+	})
+
+	it('rejects a bad ipv6Subnet when the middleware is built', () => {
+		expect(() =>
+			rateLimitMiddleware({ requests: 1, windowMs: 1, store: memoryStore(), ipv6Subnet: 0 })
+		).toThrow(RangeError)
+	})
 })
