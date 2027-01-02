@@ -74,6 +74,8 @@ jobs:
       - name: Swap in the older peer majors
         run: pnpm --filter @rtorcato/api-common add -D 'hono@^4.0.0' 'helmet@^8.3.0'
       - run: pnpm --filter @rtorcato/api-common typecheck
+      # esm.test.ts loads every subpath from dist/.
+      - run: pnpm --filter @rtorcato/api-common build
       - run: pnpm --filter @rtorcato/api-common test
 
   # Fail a PR that changes published source without a changeset (repo-tooling preset).
