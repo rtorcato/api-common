@@ -58,6 +58,17 @@ app.use(rateLimitMiddleware({
 }))
 ```
 
+## What requests are counted by
+
+Both adapters count by the connection's address and ignore forwarding headers such
+as `X-Forwarded-For`, which any client can send. Behind a reverse proxy, that
+address is the proxy's, so configure the key:
+
+- **Express:** set `app.set('trust proxy', …)`, or pass `keyGenerator`. See the
+  [Express guide](./api-rate-limit-express.md#what-requests-are-counted-by).
+- **Hono:** pass `keyGenerator`. It is also needed outside `@hono/node-server`. See
+  the [Hono guide](./api-rate-limit-hono.md#what-requests-are-counted-by).
+
 ## Per-route limits
 
 Apply middleware to specific routes instead of globally:

@@ -1,11 +1,18 @@
 import { memoryStore } from '../index.js'
-import { Hono } from 'hono'
+import { type Context, Hono } from 'hono'
 import { describe, expect, it } from 'vitest'
-import { rateLimitMiddleware } from './index.js'
+import { type HonoRateLimiterOptions, rateLimitMiddleware } from './index.js'
 
-function buildApp(requests: number, windowMs: number) {
+// What `@hono/node-server` passes as `c.env`.
+const from = (remoteAddress: string) => ({ incoming: { socket: { remoteAddress } } })
+
+function buildApp(
+	requests: number,
+	windowMs: number,
+	keyGenerator?: HonoRateLimiterOptions['keyGenerator']
+) {
 	const app = new Hono()
-	app.use(rateLimitMiddleware({ requests, windowMs, store: memoryStore() }))
+	app.use(rateLimitMiddleware({ requests, windowMs, store: memoryStore(), keyGenerator }))
 	app.get('/', (c) => c.json({ ok: true }))
 	return app
 }
@@ -25,5 +32,35 @@ describe('rateLimitMiddleware', () => {
 		expect(res.status).toBe(429)
 		const body = await res.json()
 		expect(body).toMatchObject({ error: 'TooManyRequestsError', code: 'too_many_requests' })
+	})
+
+	it('ignores forwarding headers', async () => {
+		const app = buildApp(1, 60_000)
+		const get = (header: string, value: string) =>
+			app.request('/', { headers: { [header]: value } }, from('192.0.2.1'))
+		await get('x-forwarded-for', '203.0.113.1')
+		expect((await get('x-forwarded-for', '203.0.113.2')).status).toBe(429)
+		expect((await get('x-real-ip', '203.0.113.3')).status).toBe(429)
+	})
+
+	it('keys on the connection address', async () => {
+		const app = buildApp(1, 60_000)
+		const get = (env: object) => app.request('/', {}, env)
+		expect((await get(from('192.0.2.1'))).status).toBe(200)
+		expect((await get(from('192.0.2.2'))).status).toBe(200)
+		expect((await get({ server: from('192.0.2.1') })).status).toBe(429)
+	})
+
+	it('counts by keyGenerator, sync or async', async () => {
+		for (const keyGenerator of [
+			(c: Context) => c.req.header('x-api-key') ?? 'anonymous',
+			async (c: Context) => c.req.header('x-api-key') ?? 'anonymous',
+		]) {
+			const app = buildApp(1, 60_000, keyGenerator)
+			const get = (key: string) => app.request('/', { headers: { 'x-api-key': key } })
+			expect((await get('a')).status).toBe(200)
+			expect((await get('b')).status).toBe(200)
+			expect((await get('a')).status).toBe(429)
+		}
 	})
 })
