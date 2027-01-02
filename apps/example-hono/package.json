@@ -25,8 +25,8 @@
 	},
 	"devDependencies": {
 		"pino-pretty": "^13.2.0",
-		"supertest": "^7.3.1",
-		"tsx": "^4.23.15",
+		"supertest": "^7.3.2",
+		"tsx": "^4.23.16",
 		"typescript": "~6.0.3"
 	}
 }
