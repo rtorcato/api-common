@@ -13,7 +13,7 @@ request body.
 pnpm add @rtorcato/api-common hono
 ```
 
-`hono` is a peer dependency (`^4`) — you bring your own version.
+`hono` is a peer dependency (`^4 || ^5`) — you bring your own version.
 
 ## Usage
 
@@ -26,7 +26,7 @@ app.post('/webhooks/github', webhookMiddleware({
   header: 'x-hub-signature-256',
   prefix: 'sha256=',
 }), async (c) => {
-  const payload = await c.req.json() // body is buffered; safe to read here
+  const payload = await c.req.json<{ type: string }>() // body is buffered; safe to read here
   return c.body(null, 204)
 })
 ```

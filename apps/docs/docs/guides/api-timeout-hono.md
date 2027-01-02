@@ -13,7 +13,7 @@ handlers don't finish within a deadline.
 pnpm add @rtorcato/api-common hono
 ```
 
-`hono` is a peer dependency (`^4`) — you bring your own version.
+`hono` is a peer dependency (`^4 || ^5`) — you bring your own version.
 
 ## Usage
 
