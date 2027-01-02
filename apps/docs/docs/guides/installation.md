@@ -31,7 +31,7 @@ The package is **ESM-only** and has **no root export**, so you always import fro
 
 - **Node.js**: 24 or newer.
 - **TypeScript**: any recent version. Types ship with the package.
-- **Framework**: `express` `^4.18 || ^5` for the Express adapters, `hono` `^4` for the Hono adapters.
+- **Framework**: `express` `^4.18 || ^5` for the Express adapters, `hono` `^4 || ^5` for the Hono adapters.
 
 ## Throw your first error
 

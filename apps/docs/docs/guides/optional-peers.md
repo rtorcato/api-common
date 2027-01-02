@@ -79,8 +79,8 @@ A subpath marked `none` works with no extra installs.
 | `dotenv` | `^18.0.9` | `config` |
 | `dotenv-expand` | `^13.0.0` | `config` |
 | `express` | `^4.18.0 || ^5.0.0` | `auth/express`, `cors/express`, `errors/express`, `express-utils`, `health/express`, `openapi/express`, `rate-limit/express`, `security/express`, `timeout/express`, `ts-rest/express`, `upload/express`, `webhooks/express` |
-| `helmet` | `^8.3.0` | `security/express` |
-| `hono` | `^4.0.0` | `auth/hono`, `errors/hono`, `health/hono`, `openapi/hono`, `rate-limit/hono`, `timeout/hono`, `upload/hono`, `webhooks/hono` |
+| `helmet` | `^8.3.0 \|\| ^9.0.0` | `security/express` |
+| `hono` | `^4.0.0 \|\| ^5.0.0` | `auth/hono`, `errors/hono`, `health/hono`, `openapi/hono`, `rate-limit/hono`, `timeout/hono`, `upload/hono`, `webhooks/hono` |
 | `ioredis` | `^5.0.0 || ^6.0.0` | `rate-limit/redis` |
 | `jsonwebtoken` | `^9.0.2` | `auth`, `auth/express`, `auth/hono`, `testing` |
 | `multer` | `^2.0.0` | `upload/express` |

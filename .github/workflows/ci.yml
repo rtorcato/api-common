@@ -58,6 +58,24 @@ jobs:
       - run: pnpm build
       - run: pnpm test:coverage
 
+  # The Hono and Helmet peer ranges span two majors, and the lockfile only holds the
+  # newer one. Typecheck and test the package on the older one too.
+  old-peer-majors:
+    runs-on: ubuntu-latest
+    if: ${{ !contains(github.event.head_commit.message, '[ci skip]') && !contains(github.event.head_commit.message, '[skip ci]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Swap in the older peer majors
+        run: pnpm --filter @rtorcato/api-common add -D 'hono@^4.0.0' 'helmet@^8.3.0'
+      - run: pnpm --filter @rtorcato/api-common typecheck
+      - run: pnpm --filter @rtorcato/api-common test
+
   # Fail a PR that changes published source without a changeset (repo-tooling preset).
   changeset:
     runs-on: ubuntu-latest
@@ -92,7 +110,7 @@ jobs:
   # any other result fails the gate, including `abandoned` (no runner was ever assigned).
   ci:
     runs-on: ubuntu-latest
-    needs: [checks, test, changeset]
+    needs: [checks, test, old-peer-majors, changeset]
     if: always()
     permissions: {}
     steps:

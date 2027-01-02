@@ -24,7 +24,7 @@ export interface WebhookOptions extends SignatureOptions {
  *   header: 'x-hub-signature-256',
  *   prefix: 'sha256=',
  * }), async (c) => {
- *   const payload = await c.req.json()
+ *   const payload = await c.req.json<{ type: string }>()
  *   return c.body(null, 204)
  * })
  * ```

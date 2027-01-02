@@ -13,7 +13,7 @@ the [Express adapter](./express.md).
 pnpm add @rtorcato/api-common hono zod
 ```
 
-`hono` is a peer dependency (`^4`).
+`hono` is a peer dependency (`^4 || ^5`).
 
 ## Setup
 
