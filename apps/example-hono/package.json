@@ -13,10 +13,10 @@
 	},
 	"dependencies": {
 		"@hono/node-server": "^2.2.0",
-		"@hono/zod-openapi": "^1.6.3",
+		"@hono/zod-openapi": "^1.7.0",
 		"@rtorcato/api-common": "workspace:*",
 		"@scalar/hono-api-reference": "^0.12.32",
-		"dotenv": "^18.0.9",
+		"dotenv": "^18.0.10",
 		"dotenv-expand": "^13.0.0",
 		"hono": "^5.0.5",
 		"jsonwebtoken": "^9.0.2",
